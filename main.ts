@@ -8,6 +8,11 @@ import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 const LINE =
   `Miso — because she knocked a full bowl of miso soup off the counter on day one, sat in it like a spa, and has answered to nothing else since.`;
 
+// Cat gate: the name story fits one line within 280 characters.
+const catChars = [...LINE].length;
+if (catChars > 280 || LINE.includes("\n")) throw new Error("gate");
+console.log(`cat gate ok: ${catChars}/280`);
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
